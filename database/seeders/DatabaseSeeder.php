@@ -9,8 +9,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            FiliereSeeder::class, // OBLIGATOIREMENT en premier
             UserSeeder::class,
-            FiliereSeeder::class,
+            BinomeSeeder::class,
         ]);
     }
 }

@@ -32,7 +32,7 @@
         </main>
 
         <!-- Footer ENEAM -->
-        <footer class="bg-[#1a2f6e] border-t-[3px] border-[#f5c518] text-white/80 py-6 mt-auto">
+        <footer class="bg-[#1e3a8a] border-t-[3px] border-[#f5c518] text-white/80 py-6 mt-auto">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <x-application-logo class="w-7 h-7" />
@@ -47,5 +47,6 @@
                 </div>
             </div>
         </footer>
+        <x-popup />
     </body>
 </html>

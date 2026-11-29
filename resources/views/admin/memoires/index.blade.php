@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-bold text-[#1a2f6e] leading-tight">
+                <h2 class="text-2xl font-bold text-[#1e3a8a] leading-tight">
                     Supervision des Mémoires
                 </h2>
                 <p class="text-sm text-gray-500 mt-0.5">
@@ -40,7 +40,7 @@
                     $isActif = $statut === $cle;
                 @endphp
                 <a href="{{ route('admin.memoires.index', ['statut' => $cle]) }}"
-                   class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition {{ $isActif ? 'bg-[#1a2f6e] text-[#f5c518] shadow' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200' }}">
+                   class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition {{ $isActif ? 'bg-[#1e3a8a] text-[#f5c518] shadow' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200' }}">
                     <span>{{ $libelle }}</span>
                     @if ($isActif)
                         <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs">{{ $memoires->total() }}</span>
@@ -51,14 +51,14 @@
 
         <!-- Tableau des mémoires -->
         <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-            <div class="bg-[#1a2f6e] px-6 py-4 flex items-center justify-between text-white">
+            <div class="bg-[#1e3a8a] px-6 py-4 flex items-center justify-between text-white">
                 <h3 class="text-base font-semibold">Mémoires — {{ $statuts[$statut] ?? $statut }}</h3>
                 <span class="text-xs text-[#f5c518] font-medium tracking-wider uppercase">{{ $memoires->total() }} document(s)</span>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-[#1a2f6e]/5 text-left text-xs font-semibold uppercase tracking-wider text-[#1a2f6e]">
+                    <thead class="bg-[#1e3a8a]/5 text-left text-xs font-semibold uppercase tracking-wider text-[#1e3a8a]">
                         <tr>
                             <th class="px-6 py-3.5">Titre du mémoire</th>
                             <th class="px-6 py-3.5">Filière</th>
@@ -71,13 +71,25 @@
                         @forelse ($memoires as $index => $memoire)
                             <tr class="{{ $index % 2 === 0 ? 'bg-white' : 'bg-[#f4f6fa]' }} hover:bg-[#eff6ff] transition duration-150">
                                 <td class="px-6 py-4">
-                                    <div class="font-semibold text-[#1a2f6e] max-w-md truncate" title="{{ $memoire->titre }}">
+                                    <div class="font-semibold text-[#1e3a8a] max-w-md truncate" title="{{ $memoire->titre }}">
                                         {{ $memoire->titre }}
                                     </div>
-                                    <div class="text-xs text-gray-500 mt-0.5 font-mono">Année : {{ $memoire->annee_academique }}</div>
+                                    <div class="text-xs text-gray-600 mt-1 flex items-center gap-1.5 flex-wrap">
+                                        @if ($memoire->est_binome)
+                                            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800">
+                                                <svg class="w-3 h-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+                                                Binôme :
+                                            </span>
+                                            <span class="font-medium text-purple-900">{{ $memoire->noms_auteurs }}</span>
+                                        @else
+                                            <span class="text-gray-400 font-medium">Étudiant :</span>
+                                            <span class="font-medium text-gray-700">{{ $memoire->etudiant?->name ?? '—' }}</span>
+                                        @endif
+                                    </div>
+                                    <div class="text-[11px] text-gray-400 mt-0.5 font-mono">Année académique : {{ $memoire->annee_academique }}</div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f4f6fa] text-[#1a2f6e] border border-gray-200">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f4f6fa] text-[#1e3a8a] border border-gray-200">
                                         {{ $memoire->filiere?->code ?? $memoire->filiere?->nom ?? 'Sans filière' }}
                                     </span>
                                 </td>
@@ -106,28 +118,40 @@
                                     <div class="flex items-center justify-end gap-2">
                                         @if ($memoire->statut === 'en_attente')
                                             <!-- Valider -->
-                                            <form method="POST" action="{{ route('admin.memoires.valider', $memoire) }}">
-                                                @csrf
-                                                @method('PATCH')
-                                                <button type="submit"
-                                                    class="inline-flex items-center rounded bg-[#16a34a] px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-green-700 transition">
-                                                    Valider
-                                                </button>
+                                            <button type="button"
+                                                onclick="Popup.confirmer(
+                                                    'Valider le mémoire de {{ addslashes($memoire->noms_auteurs) }} ?',
+                                                    () => document.getElementById('form-valider-{{ $memoire->id }}').submit(),
+                                                    'Valider',
+                                                    'Annuler'
+                                                )"
+                                                class="inline-flex items-center rounded bg-[#16a34a] px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-green-700 transition">
+                                                ✓ Valider
+                                            </button>
+                                            <form id="form-valider-{{ $memoire->id }}" method="POST"
+                                                  action="{{ route('admin.memoires.valider', $memoire) }}" class="hidden">
+                                                @csrf @method('PATCH')
                                             </form>
 
                                             <!-- Rejeter -->
-                                            <form method="POST" action="{{ route('admin.memoires.rejeter', $memoire) }}" onsubmit="return confirm('Confirmez-vous le rejet de ce mémoire ?')">
-                                                @csrf
-                                                @method('PATCH')
-                                                <button type="submit"
-                                                    class="inline-flex items-center rounded bg-[#dc2626] px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-red-700 transition">
-                                                    Rejeter
-                                                </button>
+                                            <button type="button"
+                                                onclick="Popup.confirmer(
+                                                    'Rejeter le mémoire de {{ addslashes($memoire->noms_auteurs) }} ?',
+                                                    () => document.getElementById('form-rejeter-{{ $memoire->id }}').submit(),
+                                                    'Rejeter',
+                                                    'Annuler'
+                                                )"
+                                                class="inline-flex items-center rounded bg-[#dc2626] px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-red-700 transition">
+                                                ✕ Rejeter
+                                            </button>
+                                            <form id="form-rejeter-{{ $memoire->id }}" method="POST"
+                                                  action="{{ route('admin.memoires.rejeter', $memoire) }}" class="hidden">
+                                                @csrf @method('PATCH')
                                             </form>
                                         @endif
 
                                         <a href="{{ route('validation.show', $memoire) }}"
-                                            class="inline-flex items-center rounded bg-[#2952a3] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1a2f6e] transition">
+                                            class="inline-flex items-center rounded bg-[#2563eb] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1e3a8a] transition">
                                             Détail &rarr;
                                         </a>
                                     </div>

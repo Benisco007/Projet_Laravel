@@ -28,7 +28,7 @@ class ValidationController extends Controller
     {
         $statut = $request->query('statut');
 
-        $memoires = Memoire::with(['etudiant', 'filiere'])
+        $memoires = Memoire::with(['etudiant', 'etudiants.filiere', 'filiere'])
             ->when(
                 in_array($statut, config('memoire.statuts'), true),
                 fn ($requete) => $requete->where('statut', $statut)
@@ -53,7 +53,7 @@ class ValidationController extends Controller
      */
     public function show(Memoire $memoire): View
     {
-        $memoire->load(['etudiant', 'filiere', 'validations.validateur']);
+        $memoire->load(['etudiant', 'etudiants.filiere', 'filiere', 'validations.validateur', 'encadreur']);
 
         return view('validation.show', [
             'memoire' => $memoire,

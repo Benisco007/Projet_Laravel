@@ -10,17 +10,19 @@ class FiliereSeeder extends Seeder
     public function run(): void
     {
         $filieres = [
-            ['code' => 'IG',   'nom' => 'Informatique de Gestion'],
-            ['code' => 'GFC',  'nom' => 'Gestion Financière et Comptable'],
-            ['code' => 'GRH',  'nom' => 'Gestion des Ressources Humaines'],
-            ['code' => 'MCV',  'nom' => 'Marketing, Commerce et Vente'],
-            ['code' => 'BFA',  'nom' => 'Banque, Finance et Assurance'],
-            ['code' => 'STAT', 'nom' => 'Statistique'],
-            ['code' => 'PLAN', 'nom' => 'Planification'],
+            ['nom' => 'Informatique de Gestion',           'code' => 'IG'],
+            ['nom' => 'Gestion Financière et Comptable',   'code' => 'GFC'],
+            ['nom' => 'Gestion des Ressources Humaines',   'code' => 'GRH'],
+            ['nom' => 'Gestion des Banques et Assurances', 'code' => 'GBA'],
+            ['nom' => 'Gestion Commerciale',               'code' => 'GCO'],
+            ['nom' => 'Statistique',                       'code' => 'STAT'],
+            ['nom' => 'Planification',                     'code' => 'PLAN'],
+            ['nom' => 'Expertise Comptable',               'code' => 'DECOGEF'],
+            ['nom' => 'Transport et Logistique',           'code' => 'GTL'],
         ];
 
-        foreach ($filieres as $filiere) {
-            Filiere::updateOrCreate(['code' => $filiere['code']], $filiere);
+        foreach ($filieres as $f) {
+            Filiere::firstOrCreate(['code' => $f['code']], $f);
         }
     }
 }

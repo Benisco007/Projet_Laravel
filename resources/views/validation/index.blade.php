@@ -1,8 +1,8 @@
-<x-app-layout>
+﻿<x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-bold text-[#1a2f6e] leading-tight">
+                <h2 class="text-2xl font-bold text-[#1e3a8a] leading-tight">
                     Espace de Validation
                 </h2>
                 <p class="text-sm text-gray-500 mt-0.5">
@@ -11,7 +11,7 @@
             </div>
             <div class="flex items-center gap-2">
                 <span class="text-xs uppercase font-semibold text-gray-500 tracking-wider">Statut :</span>
-                <span class="rounded-full bg-[#1a2f6e] text-[#f5c518] px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+                <span class="rounded-full bg-[#1e3a8a] text-[#f5c518] px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                     Validateur
                 </span>
             </div>
@@ -24,7 +24,7 @@
         <!-- Filtres par statut (Tabs / Pills) -->
         <div class="flex flex-wrap items-center gap-2 border-b border-gray-200 pb-4">
             <a href="{{ route('validation.index') }}"
-               class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition {{ empty($statutActif) ? 'bg-[#1a2f6e] text-[#f5c518] shadow' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200' }}">
+               class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition {{ empty($statutActif) ? 'bg-[#1e3a8a] text-[#f5c518] shadow' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200' }}">
                 <span>Tous</span>
                 <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs">{{ $compteurs->sum() }}</span>
             </a>
@@ -40,7 +40,7 @@
                     ][$statut] ?? 'bg-gray-100 text-gray-700';
                 @endphp
                 <a href="{{ route('validation.index', ['statut' => $statut]) }}"
-                   class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition {{ $isActif ? 'bg-[#2952a3] text-white shadow' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200' }}">
+                   class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition {{ $isActif ? 'bg-[#2563eb] text-white shadow' : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200' }}">
                     <span>{{ ucfirst(str_replace('_', ' ', $statut)) }}</span>
                     <span class="rounded-full {{ $isActif ? 'bg-white/20 text-white' : $badgeColors }} px-2 py-0.5 text-xs font-bold">
                         {{ $compteurs[$statut] ?? 0 }}
@@ -51,14 +51,14 @@
 
         <!-- Tableau des mémoires -->
         <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-            <div class="bg-[#1a2f6e] px-6 py-4 flex items-center justify-between text-white">
+            <div class="bg-[#1e3a8a] px-6 py-4 flex items-center justify-between text-white">
                 <h3 class="text-base font-semibold">Liste des mémoires à traiter</h3>
                 <span class="text-xs text-[#f5c518] font-medium tracking-wider uppercase">{{ $memoires->total() }} document(s)</span>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-[#1a2f6e]/5 text-left text-xs font-semibold uppercase tracking-wider text-[#1a2f6e]">
+                    <thead class="bg-[#1e3a8a]/5 text-left text-xs font-semibold uppercase tracking-wider text-[#1e3a8a]">
                         <tr>
                             <th class="px-6 py-3.5">Titre</th>
                             <th class="px-6 py-3.5">Étudiant</th>
@@ -73,17 +73,36 @@
                         @forelse ($memoires as $index => $memoire)
                             <tr class="{{ $index % 2 === 0 ? 'bg-white' : 'bg-[#f4f6fa]' }} hover:bg-[#eff6ff] transition duration-150">
                                 <td class="px-6 py-4">
-                                    <div class="font-semibold text-[#1a2f6e] max-w-sm truncate" title="{{ $memoire->titre }}">
+                                    <div class="font-semibold text-[#1e3a8a] max-w-sm truncate" title="{{ $memoire->titre }}">
                                         {{ $memoire->titre }}
                                     </div>
                                     <div class="text-xs text-gray-500 font-mono mt-0.5">Année : {{ $memoire->annee_academique }}</div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="font-medium text-gray-900">{{ $memoire->etudiant->name ?? '—' }}</div>
-                                    <div class="text-xs text-gray-500">{{ $memoire->etudiant->matricule ?? 'Sans matricule' }}</div>
+                                <td class="px-6 py-4">
+                                    @php
+                                        $auteurs = $memoire->getAuteurs();
+                                        $estBinome = $memoire->est_binome;
+                                    @endphp
+                                    @if ($estBinome)
+                                        <div class="space-y-1">
+                                            @foreach ($auteurs as $auteur)
+                                                <div class="flex items-center gap-1.5 text-xs">
+                                                    <span class="font-bold text-gray-900">{{ $auteur->name }}</span>
+                                                    <span class="font-mono text-[11px] text-gray-500">({{ $auteur->matricule ?? '—' }})</span>
+                                                </div>
+                                            @endforeach
+                                            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-100 text-purple-700">
+                                                <svg class="w-3 h-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+                                                Binôme
+                                            </span>
+                                        </div>
+                                    @else
+                                        <div class="font-medium text-gray-900">{{ $memoire->etudiant->name ?? '—' }}</div>
+                                        <div class="text-xs text-gray-500 font-mono">{{ $memoire->etudiant->matricule ?? 'Sans matricule' }}</div>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f4f6fa] text-[#1a2f6e] border border-gray-200">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f4f6fa] text-[#1e3a8a] border border-gray-200">
                                         {{ $memoire->filiere->code ?? $memoire->filiere->nom ?? '—' }}
                                     </span>
                                 </td>
@@ -124,7 +143,7 @@
                                 </td>
                                 <td class="px-6 py-4 text-right whitespace-nowrap">
                                     <a href="{{ route('validation.show', $memoire) }}"
-                                        class="inline-flex items-center gap-1 rounded-md bg-[#2952a3] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#1a2f6e] transition shadow-sm">
+                                        class="inline-flex items-center gap-1 rounded-md bg-[#2563eb] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#1e3a8a] transition shadow-sm">
                                         Examiner &rarr;
                                     </a>
                                 </td>

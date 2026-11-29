@@ -1,11 +1,11 @@
-<x-app-layout>
+﻿<x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <a href="{{ route('lecteur.detail', $memoire) }}" class="text-xs text-[#2952a3] hover:text-[#1a2f6e] font-semibold hover:underline flex items-center gap-1 mb-1">
+                <a href="{{ route('lecteur.detail', $memoire) }}" class="text-xs text-[#2563eb] hover:text-[#1e3a8a] font-semibold hover:underline flex items-center gap-1 mb-1">
                     &larr; Retour à la fiche du mémoire
                 </a>
-                <h2 class="text-xl font-bold text-[#1a2f6e] leading-tight max-w-2xl truncate">
+                <h2 class="text-xl font-bold text-[#1e3a8a] leading-tight max-w-2xl truncate">
                     {{ $memoire->titre }}
                 </h2>
             </div>
@@ -25,7 +25,7 @@
         @if ($limitePages)
             <div class="rounded-md bg-[#fef9c3] border-l-4 border-yellow-500 p-4 text-xs text-[#854d0e] flex items-center justify-between">
                 <span>Vous consultez un extrait autorisé de <strong>{{ $limitePages }} pages</strong>. Pour lire la suite :</span>
-                <a href="{{ route('lecteur.obtenir', $memoire) }}" class="font-bold underline text-[#1a2f6e] hover:text-[#2952a3]">
+                <a href="{{ route('lecteur.obtenir', $memoire) }}" class="font-bold underline text-[#1e3a8a] hover:text-[#2563eb]">
                     Obtenir le mémoire complet &rarr;
                 </a>
             </div>
@@ -33,17 +33,17 @@
 
         <div class="rounded-lg bg-white border border-gray-200 shadow-sm overflow-hidden">
             <!-- Toolbar de lecture ENEAM -->
-            <div class="bg-[#1a2f6e] px-4 py-3 flex items-center justify-between text-white text-xs">
+            <div class="bg-[#1e3a8a] px-4 py-3 flex items-center justify-between text-white text-xs">
                 <div class="flex items-center gap-2">
                     <button id="precedent" type="button"
-                        class="rounded-md bg-[#2952a3] px-3 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-40 transition">
+                        class="rounded-md bg-[#2563eb] px-3 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-40 transition">
                         &larr; Précédent
                     </button>
                     <span id="compteur" class="min-w-28 text-center font-mono font-medium text-white/90">
                         Chargement…
                     </span>
                     <button id="suivant" type="button"
-                        class="rounded-md bg-[#2952a3] px-3 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-40 transition">
+                        class="rounded-md bg-[#2563eb] px-3 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-40 transition">
                         Suivant &rarr;
                     </button>
                 </div>
@@ -63,7 +63,7 @@
             <div id="finApercu" class="hidden p-4 bg-[#fef9c3] border-t border-yellow-200 text-center text-xs text-[#854d0e]">
                 <p class="font-semibold text-sm mb-1">Fin de l'aperçu gratuit ({{ $limitePages }} pages).</p>
                 <p>Pour lire la suite de ce mémoire de recherche, vous pouvez demander un accès complet.</p>
-                <a href="{{ route('lecteur.obtenir', $memoire) }}" class="mt-2 inline-block rounded-md bg-[#1a2f6e] text-[#f5c518] font-bold px-4 py-1.5 uppercase tracking-wider text-xs shadow hover:bg-blue-900 transition">
+                <a href="{{ route('lecteur.obtenir', $memoire) }}" class="mt-2 inline-block rounded-md bg-[#1e3a8a] text-[#f5c518] font-bold px-4 py-1.5 uppercase tracking-wider text-xs shadow hover:bg-blue-900 transition">
                     Obtenir le document complet
                 </a>
             </div>

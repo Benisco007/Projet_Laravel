@@ -1,16 +1,16 @@
-<x-app-layout>
+﻿<x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <a href="{{ route('lecteur.catalogue') }}" class="text-xs text-[#2952a3] hover:text-[#1a2f6e] font-semibold hover:underline flex items-center gap-1 mb-1">
+                <a href="{{ route('lecteur.catalogue') }}" class="text-xs text-[#2563eb] hover:text-[#1e3a8a] font-semibold hover:underline flex items-center gap-1 mb-1">
                     &larr; Retour au catalogue
                 </a>
-                <h2 class="text-2xl font-bold text-[#1a2f6e] leading-tight">
+                <h2 class="text-2xl font-bold text-[#1e3a8a] leading-tight">
                     {{ $memoire->titre }}
                 </h2>
             </div>
             <div class="flex items-center gap-2">
-                <span class="rounded-full bg-[#1a2f6e] text-[#f5c518] px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
+                <span class="rounded-full bg-[#1e3a8a] text-[#f5c518] px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
                     {{ $memoire->filiere?->code ?? 'Mémoire' }}
                 </span>
             </div>
@@ -22,7 +22,7 @@
 
         <!-- Fiche Principale du Mémoire -->
         <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-            <div class="bg-[#1a2f6e] px-6 py-4 flex items-center justify-between text-white">
+            <div class="bg-[#1e3a8a] px-6 py-4 flex items-center justify-between text-white">
                 <h3 class="text-base font-semibold">Fiche Détaillée</h3>
                 <span class="text-xs text-[#f5c518] font-mono">Année académique : {{ $memoire->annee_academique }}</span>
             </div>
@@ -31,12 +31,14 @@
                 <!-- Grille d'informations académiques -->
                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm bg-[#f4f6fa] p-4 rounded-lg border border-gray-100">
                     <div>
-                        <dt class="text-xs uppercase font-semibold text-gray-500 tracking-wider">Auteur</dt>
-                        <dd class="font-bold text-[#1a2f6e] text-base mt-0.5">{{ $memoire->etudiant?->name ?? 'Auteur inconnu' }}</dd>
+                        <dt class="text-xs uppercase font-semibold text-gray-500 tracking-wider">
+                            {{ $memoire->est_binome ? 'Auteurs (Binôme)' : 'Auteur' }}
+                        </dt>
+                        <dd class="font-bold text-[#1e3a8a] text-base mt-0.5">{{ $memoire->noms_auteurs }}</dd>
                     </div>
                     <div>
                         <dt class="text-xs uppercase font-semibold text-gray-500 tracking-wider">Filière</dt>
-                        <dd class="font-medium text-[#1a2f6e] mt-0.5">{{ $memoire->filiere?->nom ?? 'Non renseignée' }}</dd>
+                        <dd class="font-medium text-[#1e3a8a] mt-0.5">{{ $memoire->filiere?->nom ?? 'Non renseignée' }}</dd>
                     </div>
                     <div>
                         <dt class="text-xs uppercase font-semibold text-gray-500 tracking-wider">Année académique</dt>
@@ -49,7 +51,7 @@
                         <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 block mb-2">Mots-clés associés :</span>
                         <div class="flex flex-wrap gap-2">
                             @foreach (explode(',', $memoire->mots_cles) as $mot)
-                                <span class="rounded bg-[#f4f6fa] border border-gray-200 px-3 py-1 text-xs font-medium text-[#1a2f6e]">
+                                <span class="rounded bg-[#f4f6fa] border border-gray-200 px-3 py-1 text-xs font-medium text-[#1e3a8a]">
                                     {{ trim($mot) }}
                                 </span>
                             @endforeach
@@ -59,7 +61,7 @@
 
                 <!-- Résumé -->
                 <div>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#1a2f6e] mb-2">Résumé du document</h4>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#1e3a8a] mb-2">Résumé du document</h4>
                     <p class="whitespace-pre-line text-sm text-[#374151] leading-relaxed bg-white border border-gray-100 p-4 rounded-md shadow-inner">
                         {{ $memoire->resume }}
                     </p>
@@ -87,7 +89,7 @@
                 <!-- Actions du Lecteur -->
                 <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-gray-200">
                     <a href="{{ route('lecteur.lire', $memoire) }}"
-                        class="inline-flex items-center gap-2 rounded-md bg-[#2952a3] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#1a2f6e] transition">
+                        class="inline-flex items-center gap-2 rounded-md bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#1e3a8a] transition">
                         <svg class="w-4 h-4 text-[#f5c518]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                         {{ $limitePages ? 'Lire l\'aperçu (' . $limitePages . ' pages)' : 'Lire le mémoire en entier' }}
                     </a>
@@ -103,7 +105,7 @@
 
                     @if ($limitePages)
                         <a href="{{ route('lecteur.obtenir', $memoire) }}"
-                            class="inline-flex items-center gap-2 rounded-md bg-[#f5c518] px-5 py-2.5 text-sm font-bold text-[#1a2f6e] hover:bg-yellow-400 shadow-sm transition">
+                            class="inline-flex items-center gap-2 rounded-md bg-[#f5c518] px-5 py-2.5 text-sm font-bold text-[#1e3a8a] hover:bg-yellow-400 shadow-sm transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                             Obtenir le mémoire complet
                         </a>

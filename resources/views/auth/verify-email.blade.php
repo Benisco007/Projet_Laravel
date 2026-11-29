@@ -1,6 +1,6 @@
-<x-guest-layout>
+﻿<x-guest-layout>
     <div class="mb-4 text-center">
-        <h2 class="text-xl font-bold text-[#1a2f6e]">Vérification de l'adresse email</h2>
+        <h2 class="text-xl font-bold text-[#1e3a8a]">Vérification de l'adresse email</h2>
     </div>
 
     <div class="mb-4 text-sm text-[#374151] leading-relaxed">
@@ -23,7 +23,7 @@
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2952a3]">
+            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2563eb]">
                 {{ __('Se déconnecter') }}
             </button>
         </form>

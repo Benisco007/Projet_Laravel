@@ -74,7 +74,7 @@ class AdminController extends Controller
             ? $request->query('statut')
             : 'en_attente';
 
-        $memoires = Memoire::with('filiere')
+        $memoires = Memoire::with(['filiere', 'etudiant', 'etudiants.filiere'])
             ->where('statut', $statut)
             ->latest()
             ->paginate(15)

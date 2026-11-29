@@ -1,15 +1,15 @@
-<x-app-layout>
+﻿<x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-bold text-[#1a2f6e] leading-tight">
+                <h2 class="text-2xl font-bold text-[#1e3a8a] leading-tight">
                     Demandes d'accès et d'achat
                 </h2>
                 <p class="text-sm text-gray-500 mt-0.5">
                     Gestion des consultations payantes et requêtes de documents complets
                 </p>
             </div>
-            <a href="{{ route('admin.filieres.index') }}" class="text-sm font-medium text-[#2952a3] hover:text-[#1a2f6e] hover:underline flex items-center gap-1">
+            <a href="{{ route('admin.filieres.index') }}" class="text-sm font-medium text-[#2563eb] hover:text-[#1e3a8a] hover:underline flex items-center gap-1">
                 &larr; Gestion des filières
             </a>
         </div>
@@ -19,14 +19,14 @@
         @include('admin.messages')
 
         <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-            <div class="bg-[#1a2f6e] px-6 py-4 flex items-center justify-between text-white">
+            <div class="bg-[#1e3a8a] px-6 py-4 flex items-center justify-between text-white">
                 <h3 class="text-base font-semibold">Registre des commandes & demandes</h3>
                 <span class="text-xs text-[#f5c518] font-medium tracking-wider uppercase">{{ $demandes->total() }} demande(s)</span>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-[#1a2f6e]/5 text-left text-xs font-semibold uppercase tracking-wider text-[#1a2f6e]">
+                    <thead class="bg-[#1e3a8a]/5 text-left text-xs font-semibold uppercase tracking-wider text-[#1e3a8a]">
                         <tr>
                             <th class="px-6 py-3.5">Date</th>
                             <th class="px-6 py-3.5">Demandeur</th>
@@ -44,7 +44,7 @@
                                     {{ $demande->created_at->format('d/m/Y H:i') }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="font-semibold text-[#1a2f6e]">{{ $demande->user->name ?? 'Utilisateur inconnu' }}</div>
+                                    <div class="font-semibold text-[#1e3a8a]">{{ $demande->user->name ?? 'Utilisateur inconnu' }}</div>
                                     <div class="text-xs text-gray-500">{{ $demande->user->email ?? '—' }}</div>
                                 </td>
                                 <td class="px-6 py-4">
@@ -54,12 +54,12 @@
                                     <div class="text-xs text-gray-500 font-mono">Filière : {{ $demande->memoire?->filiere?->code ?? '—' }}</div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f4f6fa] text-[#1a2f6e] border border-gray-200">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f4f6fa] text-[#1e3a8a] border border-gray-200">
                                         {{ $demande->libelleMode() }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="font-bold text-[#1a2f6e]">{{ \App\Models\DemandeAchat::prixLibelle($demande->montant) }}</div>
+                                    <div class="font-bold text-[#1e3a8a]">{{ \App\Models\DemandeAchat::prixLibelle($demande->montant) }}</div>
                                     @if ($demande->reference)
                                         <div class="font-mono text-[11px] text-gray-500">{{ $demande->reference }}</div>
                                     @endif

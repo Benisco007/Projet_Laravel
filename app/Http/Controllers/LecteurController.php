@@ -27,7 +27,7 @@ class LecteurController extends Controller
         $filiereId = $request->integer('filiere');
 
         $memoires = $this->filtreVisible(Memoire::query())
-            ->with(['filiere', 'etudiant'])
+            ->with(['filiere', 'etudiant', 'etudiants.filiere'])
             ->when($recherche !== '', function (Builder $q) use ($recherche) {
                 $q->where(function (Builder $q2) use ($recherche) {
                     $q2->where('titre', 'like', "%{$recherche}%")
@@ -49,7 +49,7 @@ class LecteurController extends Controller
     {
         $this->verifierVisible($memoire);
 
-        $memoire->load(['filiere', 'etudiant', 'encadreur']);
+        $memoire->load(['filiere', 'etudiant', 'etudiants.filiere', 'encadreur']);
 
         $estFavori = Favori::where('user_id', auth()->id())
             ->where('memoire_id', $memoire->id)

@@ -1,4 +1,4 @@
-@csrf
+﻿@csrf
 
 <div class="space-y-4">
     <div>
@@ -18,13 +18,13 @@
     <div>
         <x-input-label for="description" value="Description / Précisions (facultatif)" />
         <textarea id="description" name="description" rows="3"
-            class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#2952a3] focus:ring-2 focus:ring-[#2952a3] focus:ring-opacity-40"
+            class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb] focus:ring-opacity-40"
             placeholder="Cycles concernés, débouchés ou mentions...">{{ old('description', $filiere->description ?? '') }}</textarea>
         <x-input-error :messages="$errors->get('description')" class="mt-1" />
     </div>
 
     <div class="mt-6 flex items-center justify-between pt-4 border-t border-gray-100">
-        <a href="{{ route('admin.filieres.index') }}" class="text-sm font-medium text-gray-600 hover:text-[#1a2f6e] hover:underline">
+        <a href="{{ route('admin.filieres.index') }}" class="text-sm font-medium text-gray-600 hover:text-[#1e3a8a] hover:underline">
             Annuler
         </a>
         <x-primary-button>

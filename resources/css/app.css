@@ -1,10 +1,10 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-    --eneam-bleu-marine: #1a2f6e;
-    --eneam-bleu-roi: #2952a3;
+    --eneam-bleu-marine: #1e3a8a;
+    --eneam-bleu-roi: #2563eb;
     --eneam-or: #f5c518;
     --eneam-blanc: #ffffff;
     --eneam-gris-clair: #f4f6fa;

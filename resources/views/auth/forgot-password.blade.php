@@ -1,6 +1,6 @@
-<x-guest-layout>
+﻿<x-guest-layout>
     <div class="mb-4 text-center">
-        <h2 class="text-xl font-bold text-[#1a2f6e]">Mot de passe oublié</h2>
+        <h2 class="text-xl font-bold text-[#1e3a8a]">Mot de passe oublié</h2>
     </div>
 
     <div class="mb-4 text-sm text-[#374151] leading-relaxed">
@@ -27,7 +27,7 @@
         </div>
 
         <div class="pt-4 border-t border-gray-200 text-center">
-            <a href="{{ route('login') }}" class="text-xs font-semibold text-[#2952a3] hover:text-[#1a2f6e] hover:underline">
+            <a href="{{ route('login') }}" class="text-xs font-semibold text-[#2563eb] hover:text-[#1e3a8a] hover:underline">
                 &larr; Retour à la page de connexion
             </a>
         </div>

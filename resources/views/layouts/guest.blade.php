@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-[#111c44]">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,45 +8,56 @@
         <title>{{ config('app.name', 'Gestion des Mémoires ENEAM') }} - ENEAM</title>
 
         <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <style>
+            body { font-family: 'Inter', sans-serif; }
+            .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+        </style>
     </head>
-    <body class="font-sans antialiased text-[#374151] min-h-screen bg-gradient-to-br from-[#1a2f6e] via-[#203f8a] to-[#2952a3] flex flex-col justify-between">
-        <!-- Top bar with brand -->
-        <div class="w-full py-4 px-6 flex justify-between items-center border-b border-white/10 bg-[#1a2f6e]/60 backdrop-blur-sm">
-            <a href="/" class="flex items-center gap-3">
-                <x-application-logo class="w-9 h-9" />
-                <span class="text-white font-bold tracking-wide">ENEAM</span>
+    <body class="font-sans antialiased text-gray-800 bg-[#111c44] min-h-screen flex flex-col justify-between selection:bg-[#f5c518] selection:text-[#1e3a8a]">
+        
+        <!-- Header minimal -->
+        <header class="w-full py-4 px-6 flex justify-between items-center text-xs">
+            <a href="/" class="flex items-center gap-2.5 text-white/90 hover:text-white transition">
+                <x-application-logo class="w-8 h-8 shrink-0" />
+                <div>
+                    <span class="font-extrabold text-white tracking-wider font-display text-sm">ENEAM</span>
+                    <span class="text-blue-200 text-[11px] block -mt-0.5">Université d'Abomey-Calavi</span>
+                </div>
             </a>
-            <a href="/" class="text-xs text-white/80 hover:text-[#f5c518] transition flex items-center gap-1 font-medium">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            <a href="/" class="inline-flex items-center gap-1.5 text-white/70 hover:text-[#f5c518] font-medium transition py-1 px-2 rounded-md hover:bg-white/5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 Retour à l'accueil
             </a>
-        </div>
+        </header>
 
-        <div class="flex-1 flex flex-col sm:justify-center items-center px-4 py-8">
-            <div class="w-full sm:max-w-md text-center mb-6">
-                <div class="inline-flex p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-lg mb-3">
-                    <x-application-logo class="w-16 h-16 drop-shadow" />
+        <!-- Conteneur centré du formulaire -->
+        <main class="flex-1 flex items-center justify-center p-4 sm:p-6 my-auto">
+            <div class="w-full max-w-[420px]">
+                <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+                    <div class="h-1.5 bg-[#f5c518] w-full"></div>
+                    <div class="p-6 sm:p-7">
+                        {{ $slot }}
+                    </div>
                 </div>
-                <h1 class="text-2xl font-bold text-white tracking-tight">Gestion des Mémoires</h1>
-                <p class="text-sm text-[#f5c518] font-medium mt-1">École Nationale d'Économie Appliquée et de Management</p>
-            </div>
 
-            <div class="w-full sm:max-w-md bg-white shadow-2xl rounded-xl border border-gray-100 overflow-hidden">
-                <div class="h-1.5 bg-[#f5c518] w-full"></div>
-                <div class="p-6 sm:p-8">
-                    {{ $slot }}
-                </div>
+                <!-- Copyright discret sous la carte -->
+                <p class="text-center text-[11px] text-white/40 mt-4">
+                    © {{ date('Y') }} ENEAM — Bibliothèque Numérique des Mémoires
+                </p>
             </div>
-        </div>
+        </main>
 
-        <!-- Footer simple -->
-        <div class="py-4 text-center text-xs text-white/70 border-t border-white/10 bg-[#1a2f6e]/60">
-            © 2024 ENEAM — Université d'Abomey-Calavi
-        </div>
+        <!-- Footer minimal -->
+        <footer class="py-3 text-center text-[11px] text-white/40">
+            Plateforme officielle de conservation et d'archivage des mémoires
+        </footer>
+
+        <x-popup />
     </body>
 </html>

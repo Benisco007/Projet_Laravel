@@ -1,6 +1,6 @@
-<x-guest-layout>
+﻿<x-guest-layout>
     <div class="mb-6 text-center">
-        <h2 class="text-xl font-bold text-[#1a2f6e]">Réinitialisation du mot de passe</h2>
+        <h2 class="text-xl font-bold text-[#1e3a8a]">Réinitialisation du mot de passe</h2>
         <p class="text-sm text-gray-500 mt-1">Définissez votre nouveau mot de passe</p>
     </div>
 

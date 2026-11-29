@@ -1,15 +1,15 @@
-<x-app-layout>
+﻿<x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <div>
-                <h2 class="text-2xl font-bold text-[#1a2f6e] leading-tight">
+                <h2 class="text-2xl font-bold text-[#1e3a8a] leading-tight">
                     Règlement de la Demande
                 </h2>
                 <p class="text-sm text-gray-500 mt-0.5">
                     Simulation de paiement sécurisé pour consultation académique
                 </p>
             </div>
-            <a href="{{ route('lecteur.obtenir', $memoire) }}" class="text-sm font-medium text-[#2952a3] hover:text-[#1a2f6e] hover:underline flex items-center gap-1">
+            <a href="{{ route('lecteur.obtenir', $memoire) }}" class="text-sm font-medium text-[#2563eb] hover:text-[#1e3a8a] hover:underline flex items-center gap-1">
                 &larr; Changer d'option
             </a>
         </div>
@@ -23,7 +23,7 @@
         @endif
 
         <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-            <div class="bg-[#1a2f6e] px-6 py-4 text-white">
+            <div class="bg-[#1e3a8a] px-6 py-4 text-white">
                 <h3 class="text-base font-semibold">Récapitulatif de votre demande</h3>
             </div>
 
@@ -32,15 +32,15 @@
                 <input type="hidden" name="mode" value="{{ $mode }}">
 
                 <div class="mb-6 pb-4 border-b border-gray-100">
-                    <h4 class="font-bold text-[#1a2f6e] text-base">{{ $memoire->titre }}</h4>
+                    <h4 class="font-bold text-[#1e3a8a] text-base">{{ $memoire->titre }}</h4>
                     <dl class="mt-4 space-y-2 text-sm bg-[#f4f6fa] p-4 rounded-lg border border-gray-100">
                         <div class="flex justify-between">
                             <dt class="text-gray-500">Option choisie :</dt>
-                            <dd class="font-semibold text-[#1a2f6e]">{{ $libelleMode }}</dd>
+                            <dd class="font-semibold text-[#1e3a8a]">{{ $libelleMode }}</dd>
                         </div>
                         <div class="flex justify-between pt-2 border-t border-gray-200 text-base">
-                            <dt class="font-bold text-[#1a2f6e]">Montant :</dt>
-                            <dd class="font-extrabold {{ $montant > 0 ? 'text-[#1a2f6e]' : 'text-green-700' }}">
+                            <dt class="font-bold text-[#1e3a8a]">Montant :</dt>
+                            <dd class="font-extrabold {{ $montant > 0 ? 'text-[#1e3a8a]' : 'text-green-700' }}">
                                 {{ $montant > 0 ? \App\Models\DemandeAchat::prixLibelle($montant) : 'Gratuit' }}
                             </dd>
                         </div>
@@ -53,10 +53,10 @@
                             <x-input-label value="Moyen de paiement (simulation)" />
                             <div class="mt-2 space-y-2">
                                 @foreach ($moyens as $cle => $libelle)
-                                    <label class="flex items-center gap-3 rounded-md border border-gray-200 p-3 text-sm hover:border-[#2952a3] hover:bg-gray-50 cursor-pointer transition">
+                                    <label class="flex items-center gap-3 rounded-md border border-gray-200 p-3 text-sm hover:border-[#2563eb] hover:bg-gray-50 cursor-pointer transition">
                                         <input type="radio" name="moyen" value="{{ $cle }}" @checked(old('moyen', 'mtn') === $cle) required
-                                            class="text-[#2952a3] focus:ring-[#f5c518]">
-                                        <span class="font-medium text-[#1a2f6e]">{{ $libelle }}</span>
+                                            class="text-[#2563eb] focus:ring-[#f5c518]">
+                                        <span class="font-medium text-[#1e3a8a]">{{ $libelle }}</span>
                                     </label>
                                 @endforeach
                             </div>
@@ -83,11 +83,11 @@
                 <x-input-error :messages="$errors->get('mode')" class="mt-2" />
 
                 <div class="mt-8 flex items-center justify-between pt-4 border-t border-gray-100">
-                    <a href="{{ route('lecteur.detail', $memoire) }}" class="text-sm font-medium text-gray-600 hover:text-[#1a2f6e] hover:underline">
+                    <a href="{{ route('lecteur.detail', $memoire) }}" class="text-sm font-medium text-gray-600 hover:text-[#1e3a8a] hover:underline">
                         Annuler
                     </a>
                     <button type="submit"
-                        class="inline-flex items-center gap-2 rounded-md {{ $montant > 0 ? 'bg-[#16a34a] hover:bg-green-700' : 'bg-[#2952a3] hover:bg-[#1a2f6e]' }} px-6 py-2.5 text-sm font-semibold uppercase tracking-wider text-white shadow transition">
+                        class="inline-flex items-center gap-2 rounded-md {{ $montant > 0 ? 'bg-[#16a34a] hover:bg-green-700' : 'bg-[#2563eb] hover:bg-[#1e3a8a]' }} px-6 py-2.5 text-sm font-semibold uppercase tracking-wider text-white shadow transition">
                         {{ $montant > 0 ? 'Payer ' . \App\Models\DemandeAchat::prixLibelle($montant) . ' (simulation)' : 'Confirmer ma demande' }}
                     </button>
                 </div>

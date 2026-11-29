@@ -1,6 +1,6 @@
-<x-guest-layout>
+﻿<x-guest-layout>
     <div class="mb-4 text-center">
-        <h2 class="text-xl font-bold text-[#1a2f6e]">Confirmation de sécurité</h2>
+        <h2 class="text-xl font-bold text-[#1e3a8a]">Confirmation de sécurité</h2>
     </div>
 
     <div class="mb-4 text-sm text-[#374151]">

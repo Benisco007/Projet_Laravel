@@ -12,6 +12,7 @@ Route::middleware('auth')
         Route::get('/historique', [LecteurController::class, 'historique'])->name('historique');
 
         Route::get('/{memoire}', [LecteurController::class, 'detail'])->name('detail')->whereNumber('memoire');
+        Route::get('/{memoire}/show', [LecteurController::class, 'detail'])->name('show')->whereNumber('memoire');
         Route::get('/{memoire}/lire', [LecteurController::class, 'lire'])->name('lire')->whereNumber('memoire');
         Route::get('/{memoire}/pdf', [LecteurController::class, 'pdf'])->name('pdf')->whereNumber('memoire');
         Route::post('/{memoire}/favori', [LecteurController::class, 'basculerFavori'])->name('favori')->whereNumber('memoire');

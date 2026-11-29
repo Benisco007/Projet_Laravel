@@ -14,6 +14,7 @@ class User extends Authenticatable
         'name',
         'email',
         'matricule',
+        'filiere_id',
         'role',
         'password',
     ];
@@ -34,6 +35,11 @@ class User extends Authenticatable
     {
         return $this->role === 'externe';
     }
+
+    public function filiere(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(\App\Models\Filiere::class);
+    }
     // Relations
     public function memoires()
     {
@@ -43,6 +49,20 @@ class User extends Authenticatable
     public function memoiresEncadres()
     {
         return $this->hasMany(Memoire::class, 'encadreur_id');
+    }
+
+    public function memoiresBinome()
+    {
+        return $this->belongsToMany(Memoire::class, 'memoire_etudiant')
+                    ->withPivot('est_soumetteur')
+                    ->withTimestamps();
+    }
+
+    public function binomes()
+    {
+        return Binome::where('etudiant1_id', $this->id)
+                     ->orWhere('etudiant2_id', $this->id)
+                     ->get();
     }
 
     public function validations()

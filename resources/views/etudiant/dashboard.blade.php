@@ -1,8 +1,8 @@
-<x-app-layout>
+﻿<x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-bold text-[#1a2f6e] leading-tight">
+                <h2 class="text-2xl font-bold text-[#1e3a8a] leading-tight">
                     Espace Étudiant
                 </h2>
                 <p class="text-sm text-gray-500 mt-0.5">
@@ -10,7 +10,7 @@
                 </p>
             </div>
             <a href="{{ route('etudiant.deposer') }}"
-                class="inline-flex items-center justify-center gap-2 rounded-md bg-[#2952a3] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#1a2f6e] transition duration-150">
+                class="inline-flex items-center justify-center gap-2 rounded-md bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#1e3a8a] transition duration-150">
                 <svg class="w-5 h-5 text-[#f5c518]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                 </svg>
@@ -24,10 +24,10 @@
 
         <!-- Greeting & Quick Stats -->
         <div class="mb-8">
-            <h1 class="text-xl font-bold text-[#1a2f6e] mb-4">
+            <h1 class="text-xl font-bold text-[#1e3a8a] mb-4">
                 Bonjour {{ auth()->user()->name }}
                 @if (auth()->user()->matricule)
-                    <span class="text-sm font-normal text-gray-500">(Matricule : <span class="font-mono font-medium text-[#1a2f6e]">{{ auth()->user()->matricule }}</span>)</span>
+                    <span class="text-sm font-normal text-gray-500">(Matricule : <span class="font-mono font-medium text-[#1e3a8a]">{{ auth()->user()->matricule }}</span>)</span>
                 @endif
             </h1>
 
@@ -36,8 +36,8 @@
                 <div class="bg-white rounded-lg border border-gray-200 p-5 shadow-sm">
                     <div class="text-xs uppercase font-semibold text-gray-500 tracking-wider">Total déposés</div>
                     <div class="mt-2 flex items-baseline justify-between">
-                        <span class="text-3xl font-bold text-[#1a2f6e]">{{ $memoires->count() }}</span>
-                        <span class="text-xs bg-[#f4f6fa] text-[#1a2f6e] px-2 py-0.5 rounded font-medium">Mémoires</span>
+                        <span class="text-3xl font-bold text-[#1e3a8a]">{{ $memoires->count() }}</span>
+                        <span class="text-xs bg-[#f4f6fa] text-[#1e3a8a] px-2 py-0.5 rounded font-medium">Mémoires</span>
                     </div>
                 </div>
 
@@ -72,14 +72,14 @@
 
         <!-- Liste des mémoires -->
         <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-            <div class="bg-[#1a2f6e] px-6 py-4 flex items-center justify-between">
+            <div class="bg-[#1e3a8a] px-6 py-4 flex items-center justify-between">
                 <h3 class="text-base font-semibold text-white">Mes dépôts de mémoires</h3>
                 <span class="text-xs text-[#f5c518] font-medium uppercase tracking-wider">{{ $memoires->count() }} document(s)</span>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-[#1a2f6e]/5 text-left text-xs font-semibold uppercase tracking-wider text-[#1a2f6e]">
+                    <thead class="bg-[#1e3a8a]/5 text-left text-xs font-semibold uppercase tracking-wider text-[#1e3a8a]">
                         <tr>
                             <th class="px-6 py-3.5">Titre du mémoire</th>
                             <th class="px-6 py-3.5">Filière</th>
@@ -93,10 +93,22 @@
                         @forelse ($memoires as $index => $memoire)
                             <tr class="{{ $index % 2 === 0 ? 'bg-white' : 'bg-[#f4f6fa]' }} hover:bg-[#eff6ff] transition duration-150">
                                 <td class="px-6 py-4">
-                                    <div class="font-semibold text-[#1a2f6e] max-w-md truncate">{{ $memoire->titre }}</div>
+                                    <div class="font-semibold text-[#1e3a8a] max-w-md truncate">{{ $memoire->titre }}</div>
+                                    @if($memoire->type_soutenance === 'binome')
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-100 text-purple-700 mt-1">
+                                            <svg class="w-3 h-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+                                            Binôme
+                                        </span>
+                                    @endif
+                                    @if(isset($memoire->pivot) && !$memoire->pivot->est_soumetteur)
+                                        @php $soumetteur = $memoire->etudiants->where('pivot.est_soumetteur', true)->first(); @endphp
+                                        <p class="text-xs text-gray-500 mt-1">
+                                            Soumis par <strong class="text-[#1e3a8a]">{{ $soumetteur?->name }}</strong>
+                                        </p>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f4f6fa] text-[#1a2f6e] border border-gray-200">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#f4f6fa] text-[#1e3a8a] border border-gray-200">
                                         {{ $memoire->filiere?->code ?? $memoire->filiere?->nom ?? 'Non définie' }}
                                     </span>
                                 </td>
@@ -135,7 +147,7 @@
                                 </td>
                                 <td class="px-6 py-4 text-right whitespace-nowrap">
                                     <a href="{{ route('etudiant.show', $memoire) }}"
-                                        class="inline-flex items-center gap-1 rounded-md bg-[#2952a3] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1a2f6e] transition shadow-sm">
+                                        class="inline-flex items-center gap-1 rounded-md bg-[#2563eb] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1e3a8a] transition shadow-sm">
                                         Consulter
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                     </a>
@@ -144,13 +156,13 @@
                         @empty
                             <tr>
                                 <td colspan="6" class="px-6 py-12 text-center">
-                                    <div class="mx-auto w-12 h-12 rounded-full bg-[#dbeafe] text-[#1a2f6e] flex items-center justify-center mb-3">
+                                    <div class="mx-auto w-12 h-12 rounded-full bg-[#dbeafe] text-[#1e3a8a] flex items-center justify-center mb-3">
                                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                                     </div>
-                                    <h4 class="text-base font-semibold text-[#1a2f6e]">Aucun mémoire déposé pour le moment</h4>
+                                    <h4 class="text-base font-semibold text-[#1e3a8a]">Aucun mémoire déposé pour le moment</h4>
                                     <p class="text-sm text-gray-500 max-w-sm mx-auto mt-1 mb-4">Vous pouvez dès à présent soumettre votre document final pour vérification académique et anti-plagiat.</p>
                                     <a href="{{ route('etudiant.deposer') }}"
-                                        class="inline-flex items-center gap-2 rounded-md bg-[#2952a3] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#1a2f6e] transition">
+                                        class="inline-flex items-center gap-2 rounded-md bg-[#2563eb] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#1e3a8a] transition">
                                         Déposer mon premier mémoire
                                     </a>
                                 </td>

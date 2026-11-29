@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-[#1a2f6e] border-b-[3px] border-[#f5c518] text-white shadow-md">
+﻿<nav x-data="{ open: false }" class="bg-[#1e3a8a] border-b-[3px] border-[#f5c518] text-white shadow-md">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-18">
@@ -44,6 +44,9 @@
                             <x-nav-link :href="route('admin.filieres.index')" :active="request()->routeIs('admin.filieres.*')">
                                 Filières
                             </x-nav-link>
+                            <x-nav-link :href="route('admin.binomes.index')" :active="request()->routeIs('admin.binomes.*')">
+                                Binômes
+                            </x-nav-link>
                             @if (Route::has('admin.memoires.index'))
                                 <x-nav-link :href="route('admin.memoires.index')" :active="request()->routeIs('admin.memoires.*')">
                                     Mémoires
@@ -80,11 +83,11 @@
                     <!-- Settings Dropdown -->
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
-                            <button class="inline-flex items-center px-3 py-2 border border-[#2952a3] text-sm leading-4 font-medium rounded-md text-white bg-[#2952a3]/80 hover:bg-[#2952a3] focus:outline-none focus:ring-2 focus:ring-[#f5c518] transition ease-in-out duration-150">
+                            <button class="inline-flex items-center px-3 py-2 border border-[#2563eb] text-sm leading-4 font-medium rounded-md text-white bg-[#2563eb]/80 hover:bg-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#f5c518] transition ease-in-out duration-150">
                                 <div class="flex items-center gap-2">
                                     <span class="inline-block w-2 h-2 rounded-full bg-[#f5c518]"></span>
                                     <span>{{ Auth::user()->name }}</span>
-                                    <span class="text-xs bg-[#1a2f6e] px-2 py-0.5 rounded text-[#f5c518] font-semibold uppercase">{{ Auth::user()->role }}</span>
+                                    <span class="text-xs bg-[#1e3a8a] px-2 py-0.5 rounded text-[#f5c518] font-semibold uppercase">{{ Auth::user()->role }}</span>
                                 </div>
 
                                 <div class="ms-1">
@@ -113,7 +116,7 @@
                 @else
                     <div class="flex items-center gap-3">
                         <a href="{{ route('login') }}" class="text-sm font-medium text-white hover:text-[#f5c518] transition">Connexion</a>
-                        <a href="{{ route('register') }}" class="bg-[#f5c518] text-[#1a2f6e] hover:bg-yellow-400 font-semibold px-3 py-1.5 rounded-md text-sm transition">S'inscrire</a>
+                        <a href="{{ route('register') }}" class="bg-[#f5c518] text-[#1e3a8a] hover:bg-yellow-400 font-semibold px-3 py-1.5 rounded-md text-sm transition">S'inscrire</a>
                     </div>
                 @endauth
             </div>
@@ -125,7 +128,7 @@
                         @include('validation.cloche')
                     </div>
                 @endauth
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-white/80 hover:text-white hover:bg-[#2952a3] focus:outline-none focus:bg-[#2952a3] focus:text-white transition duration-150 ease-in-out">
+                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-white/80 hover:text-white hover:bg-[#2563eb] focus:outline-none focus:bg-[#2563eb] focus:text-white transition duration-150 ease-in-out">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -136,7 +139,7 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden bg-[#16275a] border-t border-[#2952a3]">
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden bg-[#16275a] border-t border-[#2563eb]">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Accueil') }}
@@ -166,6 +169,9 @@
                     <x-responsive-nav-link :href="route('admin.filieres.index')" :active="request()->routeIs('admin.filieres.*')">
                         Filières
                     </x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('admin.binomes.index')" :active="request()->routeIs('admin.binomes.*')">
+                        Binômes
+                    </x-responsive-nav-link>
                     @if (Route::has('admin.memoires.index'))
                         <x-responsive-nav-link :href="route('admin.memoires.index')" :active="request()->routeIs('admin.memoires.*')">
                             Mémoires
@@ -191,7 +197,7 @@
         </div>
 
         <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-3 border-t border-[#2952a3]">
+        <div class="pt-4 pb-3 border-t border-[#2563eb]">
             @auth
                 <div class="px-4">
                     <div class="font-semibold text-base text-white">{{ Auth::user()->name }}</div>

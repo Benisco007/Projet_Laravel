@@ -13,12 +13,13 @@ class MemoirePolicy
         return $user->isEtudiant();
     }
 
-    // Seul l'étudiant propriétaire peut voir son mémoire en détail
+    // Seul l'étudiant propriétaire ou son binôme peut voir son mémoire en détail
     public function view(User $user, Memoire $memoire): bool
     {
         return $user->isAdmin()
             || $user->isValidateur()
-            || $user->id === $memoire->etudiant_id;
+            || $user->id === $memoire->etudiant_id
+            || $memoire->etudiants()->where('users.id', $user->id)->exists();
     }
 
     // Seul le validateur ou admin peut changer le statut
