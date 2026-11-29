@@ -19,9 +19,8 @@ class MemoireController extends Controller
     public function create()
     {
         $this->authorize('create', Memoire::class);
-        $encadreurs = \App\Models\User::where('role', 'encadreur')->get();
-        $filieres   = \App\Models\Filiere::all();
-        return view('etudiant.deposer', compact('encadreurs', 'filieres'));
+        $filieres = \App\Models\Filiere::all();
+        return view('etudiant.deposer', compact('filieres'));
     }
 
     // Enregistrement du dépôt

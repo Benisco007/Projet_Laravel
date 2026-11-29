@@ -13,6 +13,7 @@ Route::middleware('auth')->group(function () {
         ->group(function () {
             Route::get('/', [ValidationController::class, 'index'])->name('index');
             Route::get('/memoires/{memoire}', [ValidationController::class, 'show'])->name('show');
+            Route::get('/memoires/{memoire}/pdf', [ValidationController::class, 'pdf'])->name('pdf');
             Route::post('/memoires/{memoire}/statuer', [ValidationController::class, 'statuer'])->name('statuer');
             Route::patch('/memoires/{memoire}/telechargement', [ValidationController::class, 'telechargement'])->name('telechargement');
         });

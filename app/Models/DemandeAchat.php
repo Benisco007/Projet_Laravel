@@ -14,16 +14,14 @@ class DemandeAchat extends Model
 
     // Clé enregistrée en base => texte affiché à l'utilisateur
     public const MODES = [
-        'en_ligne' => 'Version numérique complète (PDF)',
-        'physique' => 'Exemplaire imprimé',
-        'bibliotheque' => 'Consultation à la bibliothèque',
+        'bibliotheque' => 'Consultation sur place à la bibliothèque',
+        'en_ligne'     => 'Version numérique complète (PDF)',
     ];
 
-    // Prix en FCFA (exemples pour la simulation : modifie-les ici, et nulle part ailleurs)
+    // Prix en FCFA
     public const PRIX = [
-        'en_ligne' => 2000,
-        'physique' => 5000,
         'bibliotheque' => 0,
+        'en_ligne'     => 3000,
     ];
 
     // Moyens de paiement simulés

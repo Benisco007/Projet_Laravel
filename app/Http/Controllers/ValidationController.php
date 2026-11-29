@@ -122,4 +122,18 @@ class ValidationController extends Controller
                 : 'Téléchargement désactivé pour ce mémoire.'
         );
     }
+
+    /**
+     * Visualisation / Téléchargement direct du PDF par le validateur.
+     */
+    public function pdf(Memoire $memoire): \Symfony\Component\HttpFoundation\Response
+    {
+        $disque = \Illuminate\Support\Facades\Storage::disk(config('memoire.storage_disk', 'public'));
+        abort_unless($disque->exists($memoire->fichier_pdf), 404, 'Fichier PDF introuvable sur le serveur.');
+
+        return $disque->response($memoire->fichier_pdf, null, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="' . basename($memoire->fichier_pdf) . '"',
+        ]);
+    }
 }

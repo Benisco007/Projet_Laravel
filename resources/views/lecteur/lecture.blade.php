@@ -1,39 +1,74 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="text-xl font-semibold text-gray-800">{{ $memoire->titre }}</h2>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <a href="{{ route('lecteur.detail', $memoire) }}" class="text-xs text-[#2952a3] hover:text-[#1a2f6e] font-semibold hover:underline flex items-center gap-1 mb-1">
+                    &larr; Retour à la fiche du mémoire
+                </a>
+                <h2 class="text-xl font-bold text-[#1a2f6e] leading-tight max-w-2xl truncate">
+                    {{ $memoire->titre }}
+                </h2>
+            </div>
+            @if ($limitePages)
+                <span class="rounded-full bg-[#fef9c3] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#854d0e]">
+                    Aperçu limité : {{ $limitePages }} pages
+                </span>
+            @else
+                <span class="rounded-full bg-[#dcfce7] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#166534]">
+                    Lecture intégrale
+                </span>
+            @endif
+        </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="mx-auto max-w-4xl sm:px-6 lg:px-8">
-            <a href="{{ route('lecteur.detail', $memoire) }}" class="mb-3 inline-block text-sm text-gray-600 hover:underline">
-                ← Retour à la fiche du mémoire
-            </a>
-
-            @if ($limitePages)
-                <div class="mb-3 rounded-md bg-yellow-50 p-3 text-sm text-yellow-800">
-                    Aperçu limité aux {{ $limitePages }} premières pages.
-                    <a href="{{ route('lecteur.obtenir', $memoire) }}" class="font-medium underline">Obtenir le mémoire complet</a>
-                </div>
-            @endif
-
-            <div class="rounded-lg bg-white p-4 shadow">
-                <div class="mb-3 flex items-center justify-center gap-3 text-sm">
-                    <button id="precedent" type="button"
-                        class="rounded-md bg-gray-100 px-3 py-1.5 hover:bg-gray-200 disabled:opacity-40">Précédent</button>
-                    <span id="compteur" class="min-w-24 text-center text-gray-600">Chargement…</span>
-                    <button id="suivant" type="button"
-                        class="rounded-md bg-gray-100 px-3 py-1.5 hover:bg-gray-200 disabled:opacity-40">Suivant</button>
-                </div>
-
-                <div id="zone" class="overflow-auto text-center">
-                    <canvas id="page" class="mx-auto max-w-full"></canvas>
-                </div>
-
-                <p id="finApercu" class="mt-3 hidden rounded-md bg-yellow-50 p-3 text-center text-sm text-yellow-800">
-                    Fin de l'aperçu. Pour lire la suite, faites une demande du mémoire complet.
-                </p>
-                <p id="erreur" class="mt-3 hidden text-center text-sm text-red-600"></p>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+        @if ($limitePages)
+            <div class="rounded-md bg-[#fef9c3] border-l-4 border-yellow-500 p-4 text-xs text-[#854d0e] flex items-center justify-between">
+                <span>Vous consultez un extrait autorisé de <strong>{{ $limitePages }} pages</strong>. Pour lire la suite :</span>
+                <a href="{{ route('lecteur.obtenir', $memoire) }}" class="font-bold underline text-[#1a2f6e] hover:text-[#2952a3]">
+                    Obtenir le mémoire complet &rarr;
+                </a>
             </div>
+        @endif
+
+        <div class="rounded-lg bg-white border border-gray-200 shadow-sm overflow-hidden">
+            <!-- Toolbar de lecture ENEAM -->
+            <div class="bg-[#1a2f6e] px-4 py-3 flex items-center justify-between text-white text-xs">
+                <div class="flex items-center gap-2">
+                    <button id="precedent" type="button"
+                        class="rounded-md bg-[#2952a3] px-3 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-40 transition">
+                        &larr; Précédent
+                    </button>
+                    <span id="compteur" class="min-w-28 text-center font-mono font-medium text-white/90">
+                        Chargement…
+                    </span>
+                    <button id="suivant" type="button"
+                        class="rounded-md bg-[#2952a3] px-3 py-1.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-40 transition">
+                        Suivant &rarr;
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a href="{{ route('lecteur.detail', $memoire) }}" class="text-white/80 hover:text-white hover:underline">
+                        Fermer le lecteur
+                    </a>
+                </div>
+            </div>
+
+            <!-- Zone d'affichage PDF -->
+            <div id="zone" class="p-6 bg-[#f4f6fa] overflow-auto text-center min-h-[600px] flex justify-center">
+                <canvas id="page" class="mx-auto max-w-full shadow-lg rounded bg-white"></canvas>
+            </div>
+
+            <div id="finApercu" class="hidden p-4 bg-[#fef9c3] border-t border-yellow-200 text-center text-xs text-[#854d0e]">
+                <p class="font-semibold text-sm mb-1">Fin de l'aperçu gratuit ({{ $limitePages }} pages).</p>
+                <p>Pour lire la suite de ce mémoire de recherche, vous pouvez demander un accès complet.</p>
+                <a href="{{ route('lecteur.obtenir', $memoire) }}" class="mt-2 inline-block rounded-md bg-[#1a2f6e] text-[#f5c518] font-bold px-4 py-1.5 uppercase tracking-wider text-xs shadow hover:bg-blue-900 transition">
+                    Obtenir le document complet
+                </a>
+            </div>
+
+            <p id="erreur" class="hidden p-4 bg-red-50 text-center text-xs text-red-600 font-medium"></p>
         </div>
     </div>
 
@@ -64,7 +99,6 @@
             compteur.textContent = 'Page ' + numero + ' / ' + pagesLisibles;
             boutonPrecedent.disabled = numero <= 1;
             boutonSuivant.disabled = numero >= pagesLisibles;
-            // Message affiché seulement sur la dernière page d'un aperçu tronqué
             const apercuTronque = limite !== null && totalPages > pagesLisibles;
             finApercu.classList.toggle('hidden', !(apercuTronque && numero === pagesLisibles));
         }

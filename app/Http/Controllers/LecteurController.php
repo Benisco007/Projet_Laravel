@@ -247,6 +247,16 @@ class LecteurController extends Controller
 
     private function verifierVisible(Memoire $memoire): void
     {
+        // Les validateurs et administrateurs ont accès à tous les mémoires (même non encore validés)
+        if (auth()->check() && in_array(auth()->user()->role, ['validateur', 'admin'], true)) {
+            return;
+        }
+
+        // L'étudiant auteur a également accès à son propre mémoire
+        if (auth()->check() && auth()->id() === $memoire->etudiant_id) {
+            return;
+        }
+
         abort_unless($memoire->estVisible(), 404);
     }
 

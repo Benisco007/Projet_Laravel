@@ -1,41 +1,79 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="text-xl font-semibold text-gray-800">Obtenir le mémoire complet</h2>
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl font-bold text-[#1a2f6e] leading-tight">
+                    Obtenir le mémoire complet
+                </h2>
+                <p class="text-sm text-gray-500 mt-0.5">
+                    Sélectionnez la formule d'accès qui correspond à votre besoin
+                </p>
+            </div>
+            <a href="{{ route('lecteur.detail', $memoire) }}" class="text-sm font-medium text-[#2952a3] hover:text-[#1a2f6e] hover:underline flex items-center gap-1">
+                &larr; Retour à la fiche
+            </a>
+        </div>
     </x-slot>
 
-    <div class="py-8">
-        <div class="mx-auto max-w-2xl sm:px-6 lg:px-8">
-            @include('admin.messages')
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        @include('admin.messages')
 
-            <a href="{{ route('lecteur.detail', $memoire) }}" class="mb-4 inline-block text-sm text-gray-600 hover:underline">
-                ← Retour à la fiche du mémoire
-            </a>
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+            <div class="bg-[#1a2f6e] px-6 py-4 text-white">
+                <h3 class="text-base font-semibold">Modalités d'accès au document</h3>
+            </div>
 
-            <form method="GET" action="{{ route('lecteur.paiement', $memoire) }}"
-                class="rounded-lg bg-white p-6 shadow">
-                <h3 class="font-semibold text-gray-900">{{ $memoire->titre }}</h3>
-                <p class="mt-1 text-sm text-gray-500">
-                    Choisissez comment vous souhaitez obtenir ce mémoire. Le paiement est une simulation :
-                    aucun argent réel n'est débité.
-                </p>
-
-                <div class="mt-5 space-y-3">
-                    @foreach ($modes as $cle => $libelle)
-                        <label class="flex items-center justify-between gap-3 rounded-md border border-gray-200 p-3 text-sm hover:bg-gray-50">
-                            <span class="flex items-center gap-3">
-                                <input type="radio" name="mode" value="{{ $cle }}" required>
-                                <span>{{ $libelle }}</span>
-                            </span>
-                            <span class="font-medium text-gray-700">
-                                {{ \App\Models\DemandeAchat::prixLibelle($prix[$cle]) }}
-                            </span>
-                        </label>
-                    @endforeach
+            <form method="GET" action="{{ route('lecteur.paiement', $memoire) }}" class="p-6">
+                <div class="mb-5 pb-4 border-b border-gray-100">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Document sélectionné :</span>
+                    <h4 class="font-bold text-[#1a2f6e] text-base mt-1">{{ $memoire->titre }}</h4>
+                    <p class="text-xs text-gray-600 mt-0.5">{{ $memoire->etudiant?->name }} · {{ $memoire->filiere?->nom }}</p>
                 </div>
 
-                <div class="mt-6 flex items-center gap-4">
-                    <x-primary-button>Continuer</x-primary-button>
-                    <a href="{{ route('lecteur.detail', $memoire) }}" class="text-sm text-gray-600 hover:underline">Annuler</a>
+                <div class="space-y-4 mt-4">
+                    <!-- Option 1 : Bibliothèque -->
+                    <label class="flex items-start justify-between gap-4 rounded-lg border-2 border-gray-200 p-4 hover:border-[#2952a3] hover:bg-[#f4f6fa] cursor-pointer transition">
+                        <div class="flex items-start gap-3">
+                            <input type="radio" name="mode" value="bibliotheque" required
+                                class="text-[#2952a3] focus:ring-[#f5c518] h-5 w-5 mt-0.5">
+                            <div>
+                                <span class="font-bold text-[#1a2f6e] block text-base">Consulter sur place à la bibliothèque</span>
+                                <p class="text-xs text-gray-600 mt-1">
+                                    Accès physique dans les locaux de la bibliothèque universitaire de l'ENEAM.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="font-bold text-xs uppercase tracking-wider text-green-700 bg-green-100 px-3 py-1.5 rounded-full shrink-0">
+                            Gratuit
+                        </span>
+                    </label>
+
+                    <!-- Option 2 : Version numérique immédiate -->
+                    <label class="flex items-start justify-between gap-4 rounded-lg border-2 border-gray-200 p-4 hover:border-[#2952a3] hover:bg-[#f4f6fa] cursor-pointer transition">
+                        <div class="flex items-start gap-3">
+                            <input type="radio" name="mode" value="en_ligne" required
+                                class="text-[#2952a3] focus:ring-[#f5c518] h-5 w-5 mt-0.5">
+                            <div>
+                                <span class="font-bold text-[#1a2f6e] block text-base">Obtenir la version numérique (PDF)</span>
+                                <p class="text-xs text-gray-600 mt-1">
+                                    Déblocage immédiat de la lecture intégrale et téléchargement du document complet.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="font-extrabold text-sm text-[#1a2f6e] bg-[#f5c518]/30 border border-[#f5c518] px-3.5 py-1.5 rounded-md shrink-0">
+                            3 000 FCFA
+                        </span>
+                    </label>
+                </div>
+
+                <div class="mt-8 flex items-center justify-between pt-4 border-t border-gray-100">
+                    <a href="{{ route('lecteur.detail', $memoire) }}" class="text-sm font-medium text-gray-600 hover:text-[#1a2f6e] hover:underline">
+                        Annuler
+                    </a>
+                    <button type="submit"
+                        class="inline-flex items-center gap-2 rounded-md bg-[#2952a3] px-6 py-2.5 text-sm font-semibold uppercase tracking-wider text-white shadow hover:bg-[#1a2f6e] transition">
+                        Continuer &rarr;
+                    </button>
                 </div>
             </form>
         </div>
