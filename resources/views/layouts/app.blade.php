@@ -15,6 +15,17 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased bg-[#f4f6fa] text-[#374151] flex flex-col min-h-screen">
+        {{-- Topbar officielle ENEAM --}}
+        <div class="bg-[#1e3a8a] text-white text-xs py-1.5 px-4 flex justify-between items-center border-b border-white/10">
+            <span>Université d'Abomey-Calavi — ENEAM</span>
+            <span class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-[#f5c518]" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                </svg>
+                contact@eneam.uac.bj
+            </span>
+        </div>
         @include('layouts.navigation')
 
         <!-- Page Heading -->

@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [AccueilController::class, 'index'])->name('accueil');
+Route::get('/catalogue', [AccueilController::class, 'catalogue'])->name('catalogue');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

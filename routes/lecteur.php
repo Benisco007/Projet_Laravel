@@ -7,7 +7,7 @@ Route::middleware('auth')
     ->prefix('catalogue')
     ->name('lecteur.')
     ->group(function () {
-        Route::get('/', [LecteurController::class, 'catalogue'])->name('catalogue');
+        Route::get('/espace', [LecteurController::class, 'catalogue'])->name('catalogue');
         Route::get('/favoris', [LecteurController::class, 'favoris'])->name('favoris');
         Route::get('/historique', [LecteurController::class, 'historique'])->name('historique');
 

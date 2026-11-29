@@ -1,8 +1,7 @@
 <x-guest-layout>
-    <!-- En-tête compact de la carte -->
-    <div class="text-center mb-5">
-        <h2 class="text-xl font-extrabold text-[#1e3a8a] font-display">Connexion</h2>
-        <p class="text-xs text-gray-500 mt-1">Accédez à votre espace institutionnel ENEAM</p>
+    <div class="mb-5 text-center">
+        <h2 class="text-xl font-bold text-[#1e3a8a]">Connexion</h2>
+        <p class="text-xs text-gray-500 mt-1">Accédez à votre espace ENEAM</p>
     </div>
 
     <!-- Sélecteur de profil (Onglets modernes compacts) -->
@@ -17,13 +16,12 @@
         </span>
     </div>
 
-    <!-- Statut de session éventuel -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <form method="POST" action="{{ route('login') }}" class="space-y-4">
         @csrf
 
-        <!-- Adresse Email -->
+        <!-- Email -->
         <div>
             <label for="email" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
                 Adresse Email
@@ -73,7 +71,7 @@
             </label>
         </div>
 
-        <!-- Bouton Connexion -->
+        <!-- Submit Button -->
         <div class="pt-1">
             <button type="submit"
                     class="w-full py-2.5 px-4 rounded-lg bg-[#2563eb] hover:bg-[#1e3a8a] text-white font-bold text-xs uppercase tracking-wider shadow transition duration-150">
@@ -81,10 +79,10 @@
             </button>
         </div>
 
-        <!-- Inscription externe -->
-        <div class="pt-3 border-t border-gray-100 text-center">
+        <!-- Inscription -->
+        <div class="pt-4 border-t border-gray-100 text-center">
             <p class="text-xs text-gray-500">
-                Vous êtes lecteur externe ?
+                Vous n'avez pas encore de compte ?
                 <a href="{{ route('register') }}" class="font-bold text-[#2563eb] hover:text-[#1e3a8a] hover:underline">
                     Créer un compte
                 </a>
