@@ -28,6 +28,12 @@
                 </div>
             </div>
 
+            @auth
+                <div class="hidden sm:flex sm:items-center">
+                    @include('validation.cloche')
+                </div>
+            @endauth
+
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
